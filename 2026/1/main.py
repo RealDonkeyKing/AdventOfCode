@@ -26,3 +26,17 @@ most_seen=sorted(already_seen, key=itemgetter(1, 0), reverse=True)
 
 result = most_seen[0][0] * most_seen[1][0] * most_seen[2][0]
 print(result)
+
+
+
+#Part 2
+# Multiply least_seen IDs
+
+least_seen=sorted(already_seen, key=itemgetter(1, 0))
+#print(least_seen)
+for i in range(0, len(least_seen)):
+    if least_seen[i][1] and least_seen[i+1][1] and least_seen[i+2][1] > 0:
+        result2 = least_seen[i][0] * least_seen[i+1][0] * least_seen[i+2][0]
+        print(result2)
+        break
+
